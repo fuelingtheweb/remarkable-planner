@@ -16,3 +16,5 @@ yarn-error.log
 /storage/*.pdf
 /storage/*.yml
 !/storage/*-example.yml
+.DS_Store
+.phpunit.cache
