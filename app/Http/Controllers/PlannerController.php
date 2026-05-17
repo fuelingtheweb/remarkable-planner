@@ -20,8 +20,11 @@ class PlannerController extends Controller
 
     public function tasks()
     {
+        $data = Yaml::parse(file_get_contents(storage_path('tasks.yml')));
+
         return view('tasks', [
-            'tasks' => Yaml::parse(file_get_contents(storage_path('tasks.yml'))),
+            'title' => data_get($data, 'title', 'Tasks'),
+            'tasks' => collect(data_get($data, 'tasks', [])),
         ]);
     }
 
