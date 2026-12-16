@@ -5,13 +5,13 @@
     "keywords": ["framework", "laravel"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "guzzlehttp/guzzle": "^7.9",
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^8.0",
         "laravel/framework": "^13.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "spatie/browsershot": "^5.0",
-        "symfony/yaml": "^7.0"
+        "symfony/yaml": "^8.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

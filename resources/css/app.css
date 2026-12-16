@@ -1,6 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@source '../views';
+
+/* Tailwind 4's borders are the text's color unless told otherwise; these pages count on light gray. */
+@layer base {
+    *, ::before, ::after {
+        border-color: var(--color-gray-200, currentcolor);
+    }
+}
 
 .month th {
     width: 40px;
@@ -8,6 +15,7 @@
 
 .month th, .month td {
     overflow: hidden;
+    padding: 1px; /* room for an event's box */
 }
 
 .month a {
