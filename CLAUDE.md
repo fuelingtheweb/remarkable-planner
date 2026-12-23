@@ -37,7 +37,12 @@ Routes (`routes/web.php`) are all GET except the PDF endpoint:
 Anything in `App\Support` (`Year`, `Month`, `Day`) uses the `InteractsWithCalendar` trait to read config and produce paths through the singleton. When working with these classes, never bypass `path()`/`anchor()` — that breaks PDF mode.
 
 ### Tasks list
-`storage/tasks.yml` has shape `{title: string, tasks: [string]}`. A task entry equal to `---` renders as a blank gap row (no checkbox, no underline) — used to visually group items. The list lives in a single `<x-viewport>`; if it overflows the page, Chromium paginates naturally.
+`storage/tasks.yml` has shape `{title: string, tasks: [string|null|map]}`. The view tolerates each entry as:
+- a string → printed as-is
+- `null` (a bare `-` line in YAML) → blank gap row, no checkbox or underline
+- a map (e.g. `- Groceries: $5`, which YAML parses as `{Groceries: $5}`) → rendered as `key: value` so users can write unquoted `key: value` lines naturally
+
+Don't use `---` as a separator in YAML — it's the document-separator token and the parser will reject it. The list lives in a single `<x-viewport>`; if it overflows the page, Chromium paginates naturally.
 
 ### Day templates
 `Day::pages()` returns the per-day pages defined under `days.<weekday>` in `calendar.yml`. Each page has a `template` (`todo`, `notes`, `blank`) and optional pre-filled `lines`. Lines are always padded to 22 entries except for `blank`. Templates are rendered by `resources/views/components/day.blade.php` and the icons under `resources/views/components/icons/`.

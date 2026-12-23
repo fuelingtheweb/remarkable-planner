@@ -10,24 +10,28 @@
 </head>
 <body>
     <x-viewport>
-        <div class="p-4 text-4xl text-center text-white bg-gray-900">
+        <div class="p-4 text-4xl text-center border-b border-gray-400">
             {{ $title }}
         </div>
 
-        <div class="flex flex-col gap-0.5 mt-1">
+        <div class="flex flex-col gap-1 mt-2 text-2xl">
             @foreach ($tasks as $task)
-                @if (trim((string) $task) === '---')
+                @php
+                    $label = is_array($task)
+                        ? collect($task)->map(fn ($v, $k) => is_int($k) ? $v : "{$k}: {$v}")->implode(', ')
+                        : (string) ($task ?? '');
+                    $label = preg_replace_callback('/^[ \t]+/', fn ($m) => str_repeat("\u{00A0}", strlen($m[0])), $label);
+                @endphp
+                @if (trim($label) === '')
                     <div class="flex items-end">
-                        <div class="w-5 h-5 mx-2"></div>
+                        <div class="w-8 h-8 mx-2"></div>
                         <div class="flex-1 pt-1 pl-2 leading-tight">&nbsp;</div>
                     </div>
                 @else
                     <div class="flex items-end">
-                        <div class="w-5 h-5 mx-2 border border-gray-400"></div>
+                        <div class="w-8 h-8 mx-2 border border-gray-400"></div>
 
-                        <div class="flex-1 pt-1 pl-2 leading-tight border-b border-gray-400">
-                            {{ $task }}
-                        </div>
+                        <div class="flex-1 pt-1 pl-2 leading-tight border-b border-gray-400 whitespace-pre-wrap">{{ $label }}</div>
                     </div>
                 @endif
             @endforeach
